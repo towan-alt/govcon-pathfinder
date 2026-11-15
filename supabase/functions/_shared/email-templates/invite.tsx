@@ -1,0 +1,94 @@
+/// <reference types="npm:@types/react@18.3.1" />
+
+import * as React from 'npm:react@18.3.1'
+
+import {
+  Body,
+  Button,
+  Container,
+  Head,
+  Heading,
+  Html,
+  Link,
+  Preview,
+  Text,
+} from 'npm:@react-email/components@0.0.22'
+
+interface InviteEmailProps {
+  siteName: string
+  siteUrl: string
+  confirmationUrl: string
+}
+
+export const InviteEmail = ({
+  siteName,
+  siteUrl,
+  confirmationUrl,
+}: InviteEmailProps) => (
+  <Html lang="en" dir="ltr">
+    <Head>
+      <style>{darkModeCss}</style>
+    </Head>
+    <Preview>You've been invited to join {siteName}</Preview>
+    <Body style={main}>
+      <Container style={container}>
+        <Text style={{ ...text, fontWeight: 700 }}>GoGovCon</Text>
+        <Heading style={h1}>You've been invited</Heading>
+        <Text style={text}>
+          You've been invited to join{' '}
+          <Link href={siteUrl} style={link}>
+            <strong>{siteName}</strong>
+          </Link>
+          . Click the button below to accept the invitation and create your
+          account.
+        </Text>
+        <Button className="dm-btn" style={button} href={confirmationUrl}>
+          Accept Invitation
+        </Button>
+        <Text style={footer}>
+          If you weren't expecting this invitation, you can safely ignore this
+          email.
+        </Text>
+      </Container>
+    </Body>
+  </Html>
+)
+
+export default InviteEmail
+
+const main = { backgroundColor: '#ffffff', fontFamily: 'Montserrat, Arial, sans-serif' }
+const container = { padding: '32px 25px', maxWidth: '560px' }
+const h1 = {
+  fontFamily: 'Playfair Display, Georgia, serif',
+  fontStyle: 'italic' as const,
+  lineHeight: '1.3',
+  fontSize: '22px',
+  fontWeight: 'bold' as const,
+  color: 'hsl(345, 6%, 13%)',
+  margin: '0 0 20px',
+}
+const text = {
+  fontSize: '14px',
+  color: 'hsl(345, 4%, 32%)',
+  lineHeight: '1.5',
+  margin: '0 0 25px',
+}
+const link = { color: 'inherit', textDecoration: 'underline' }
+const button = {
+  backgroundColor: 'hsl(45, 46%, 49%)',
+  color: 'hsl(345, 6%, 13%)',
+  fontSize: '14px',
+  border: '1px solid hsl(45, 46%, 49%)',
+  borderRadius: '8px',
+  padding: '12px 20px',
+  textDecoration: 'none',
+}
+const footer = { fontSize: '12px', color: 'hsl(345, 4%, 32%)', margin: '30px 0 0' }
+// Rendered as a text child, which React may HTML-escape: keep this CSS free of >, &, and quotes.
+const darkModeCss = `
+  @media (prefers-color-scheme: dark) {
+    .dm-btn { background-color: hsl(45, 46%, 49%) !important; color: hsl(345, 6%, 13%) !important; }
+  }
+  [data-ogsc] .dm-btn { background-color: hsl(45, 46%, 49%) !important; color: hsl(345, 6%, 13%) !important; }
+  [data-ogsb] .dm-btn { background-color: hsl(45, 46%, 49%) !important; color: hsl(345, 6%, 13%) !important; }
+`
