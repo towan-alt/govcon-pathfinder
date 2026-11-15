@@ -1,44 +1,33 @@
 project_id = "qjvctpmpxeadawbigroz"
 
-[functions.payhip-webhook]
-verify_jwt = false
-
-[functions.payhip-lookup]
-verify_jwt = false
-
-
-[functions.training]
-verify_jwt = false
-
-[functions.training-automation]
-verify_jwt = false
-
-[functions.portal]
-verify_jwt = false
-
-[functions.samgov-credentials]
-verify_jwt = false
-
-[functions.samgov-fetch]
-verify_jwt = false
-
-[functions.samgov-filter]
-verify_jwt = false
-
-[functions.samgov-descriptions]
-verify_jwt = false
-
-[functions.samgov-ai]
-verify_jwt = false
-
-[functions.samgov-pipeline]
-verify_jwt = false
-
-[functions.create-checkout]
-verify_jwt = false
-
-[functions.create-portal-session]
-verify_jwt = false
-
-[functions.payments-webhook]
-verify_jwt = false
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.create-checkout]
+    verify_jwt = false
+  [functions.create-portal-session]
+    verify_jwt = false
+  [functions.payhip-lookup]
+    verify_jwt = false
+  [functions.payhip-webhook]
+    verify_jwt = false
+  [functions.payments-webhook]
+    verify_jwt = false
+  [functions.portal]
+    verify_jwt = false
+  [functions.samgov-ai]
+    verify_jwt = false
+  [functions.samgov-credentials]
+    verify_jwt = false
+  [functions.samgov-descriptions]
+    verify_jwt = false
+  [functions.samgov-fetch]
+    verify_jwt = false
+  [functions.samgov-filter]
+    verify_jwt = false
+  [functions.samgov-pipeline]
+    verify_jwt = false
+  [functions.training]
+    verify_jwt = false
+  [functions.training-automation]
+    verify_jwt = false
