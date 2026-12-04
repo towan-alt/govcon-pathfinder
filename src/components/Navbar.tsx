@@ -3,6 +3,12 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import logoTi from "@/assets/logo-ti.png";
 import { BRAND } from "@/lib/brand";
 import { trackCta } from "@/lib/track";
+import { Facebook, Instagram } from "lucide-react";
+
+const socialLinks = [
+  { label: "GoGovCon on Facebook", href: BRAND.social.facebook, Icon: Facebook },
+  { label: "GoGovCon on Instagram", href: BRAND.social.instagram, Icon: Instagram },
+];
 
 const navLinks = [
   { label: "About", href: "/about" },
@@ -92,6 +98,14 @@ const Navbar = () => {
           >
             Free NAICS Report
           </Link>
+          <div className="flex items-center gap-1">
+            {socialLinks.map(({ label, href, Icon }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring ${scrolled ? "text-foreground/75" : "text-destructive-foreground/80"}`}>
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
 
         <button
@@ -117,6 +131,15 @@ const Navbar = () => {
               {link.label}
             </Link>
           ))}
+          <div className="flex items-center gap-2 pt-2">
+            {socialLinks.map(({ label, href, Icon }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border text-foreground/80 transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
           <div className="flex flex-col gap-3 pt-3">
             <Link
               to="/naics"

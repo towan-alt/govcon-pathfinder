@@ -1,4 +1,4 @@
-import { Instagram, Youtube, Mail } from "lucide-react";
+import { Facebook, Instagram, Youtube, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import logoTi from "@/assets/logo-ti.png";
 import { BRAND, SEAL_DISCLAIMER } from "@/lib/brand";
@@ -51,11 +51,22 @@ const SiteFooter = () => {
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a
+                href={BRAND.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GoGovCon on Facebook"
+                title="GoGovCon on Facebook"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-destructive-foreground/15 text-destructive-foreground/80 hover:text-primary hover:border-primary/40 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <Facebook className="h-5 w-5" aria-hidden="true" />
+              </a>
+              <a
                 href={BRAND.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Towan Isom on Instagram"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/15 text-white/80 hover:text-primary hover:border-primary/40 transition-colors"
+                aria-label="GoGovCon on Instagram"
+                title="GoGovCon on Instagram"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-destructive-foreground/15 text-destructive-foreground/80 hover:text-primary hover:border-primary/40 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <Instagram className="h-5 w-5" />
               </a>

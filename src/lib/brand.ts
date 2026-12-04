@@ -13,7 +13,8 @@ export const BRAND = {
   tagline: "The GovCon Expert Method™, from GoGovCon — founded and led by Towan Isom.",
   email: "hello@gogovcon.com",
   social: {
-    instagram: "https://instagram.com/towanisomceo/",
+    facebook: "https://www.facebook.com/gogovconnow",
+    instagram: "https://www.instagram.com/gogovconnow/",
     youtube: "https://youtube.com/@towanisom5164",
     tiktok: "https://tiktok.com/@towanisomceo",
   },
